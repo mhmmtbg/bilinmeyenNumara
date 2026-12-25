@@ -114,7 +114,7 @@ Her gün yaklaşık 20–40 dakikalık etkin yazışma ve aralarda gerçek zaman
 - Sabah değirmende kalındıysa Hatice "bugün adamlar gelecek, git kızım" der (değirmende telefon yok; nereden biliyor?).
 - Selim ve jandarma son taramaya gelir. Rıza'nın güveni yüksekse koşup Elif'i uyarır ("okulun bodrumu"). Yoksa Elif saklanacak yeri seçer.
 - **Saklanma:** "şimdi yazma, telefonu sessize alamıyorum (ekranın o kısmı ölü), titrerse duyarlar." Oyuncu `(Sessizce bekle)` eylemini seçerse Elif Selim'le Rıza'nın konuşmasına kulak misafiri olur: mezar naklinde **sahipsiz** bir mezar kalmış, **Orhan Akın, öğretmen, 87'de köprüde boğulmuş**. Rıza: "Ben taşırım. Tanırdım." Mesaj yazarsa telefon titrer, Elif yakalanır; kamyonette nakil listesini fotoğraflar (listede dedesinin annesiyle babası da vardır), baraj kavşağına bırakılır, servis yolundan yürüyerek geri döner (bilekle çok yorulur, akşam postaneye gidemez).
-- Mezarlık: taşta "Ö. 14.06.1987", dibinde taze ılgın dalı (1. gün pencerede gördüğünün aynısı).
+- Mezarlık: taş yüzüstü yatırılmış; çevirince "Ö. 14.06.1987", dibinde biri dolu iki çay bardağı (bkz. Aralık 2026 revizyonu).
 - **21:10:** Elif postanede saklanır; eski telefon santrali, ipin kancası. **Hatice Nine** gelir, ipi çeker (9+10), santrale bir fiş takar, ılgın dalı bırakır ve fısıldar: **"Gel artık Orhan."** Oyuncu izlemeyi ya da yüzleşmeyi seçer ("Kırk yıl oldu. Gelmedi.").
 - Gün sonu: oyuncunun teorisi sorulur (kaçış / Rıza bir şey yaptı / "sıkıldım" — güveni düşürür).
 
@@ -135,7 +135,7 @@ Her gün yaklaşık 20–40 dakikalık etkin yazışma ve aralarda gerçek zaman
 - Defterdeki numara: **"Bu benim numaram."** Nazlı telefonu alır ve **oyuncuya kendisi yazar** (başlıkta adı görünür; yavaş, düzgün cümleler).
 - **Büyük seçim:** "Orhan beni bıraktı mı?" → gerçeği oyuncu söyler (sonra nasıl öldüğünü: Rıza'yla kavga / "Rıza size kendisi anlatacak" / "köprüden düştü") ya da Elif anlatsın ya da "bilmiyorum".
 - Öğleden sonra fırtına yaklaşır; Nazlı "son çanı çalmadan gitmem" der. Gerçeği öğrendiyse Orhan'ın son mektubunu göğsüne bastırır.
-- **21:10:** Rıza söz verdiyse çanı **Rıza** çalar, kırk yıl sonra ilk kez. Yoksa çan çalmaz; Nazlı ezgiyi sonuna kadar mırıldanır, Elif kaydeder.
+- **21:10:** Rıza söz verdiyse çanı **Rıza** çalar, on yıldır dinledikten sonra ilk kez. Yoksa çan çalmaz; Nazlı ezgiyi sonuna kadar mırıldanır, Elif kaydeder.
 - Gece fırtına; su değirmenin bahçesinde. "Yarın 18:00'de son araç, 21:10'da son çan. İkisi bir arada olmaz."
 
 ### Gün 7 — Son Çan  *(yazıldı, oynanabilir)*

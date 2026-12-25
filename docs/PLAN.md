@@ -14,7 +14,7 @@
 | 1.6 | Android (Capacitor 8) + yerel bildirimler (uygulama kapalıyken mesaj gelir) | ✅ |
 | 1.7 | GitHub Actions: senaryo doğrulama + test APK'sı → `son-derleme` sürümü | ✅ |
 | 1.8 | Geliştirici test hızı (×10, ×60, ×600, bekleme atla) | ✅ |
-| 1.9 | Sinematikler: prolog ve gün sonu (panoramik kareler, yavaş kaydırma, altyazı, ses bandı) | ✅ |
+| 1.9 | Sinematikler: prolog ve gün sonu (canlı 3B, 14 film; bkz. docs/GORSELLER.md) | ✅ |
 | 1.10 | Gerçekçi fotoğraflar (prosedürel, telefon kamerası hissi) | ✅ |
 | 1.11 | Çalınabilir ses kayıtları (sentezlenmiş çan, mırıltı, ortam) | ✅ |
 
