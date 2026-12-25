@@ -215,12 +215,17 @@ biraz kapatıyorum telefonu. yanında telefonla oynamak ayıp olur :)
 ~ @15:00 en az 1sa
 !durum çevrimiçi
 öğleden sonra oldu. keçilere yardım ettim, odun taşıdım
--> hatice_gece_devam
+-> hatice_odun
 
 === hatice_gece_gec
 ~ 1sa
 !durum çevrimiçi
 keçilere yardım ettim, odun taşıdım
+=== hatice_odun
+kapının önünde istiflenmiş odun var bu arada. boyum kadar
+bu yaşta nasıl kesiyosunuz dedim
+“ben kesmiyorum” dedi. “sabahları orda buluyorum. kaç yıldır”
+kim bırakıyo dedim. omzunu silkti. “sormadım”
 === hatice_gece_devam
 ? bilek == 1 -> hatice_bilek
 -> hatice_teklif
@@ -304,6 +309,8 @@ numaraya. o “görmez” dediği gözleriyle
 sonra defteri kapattı, göğsüne bastırdı. ağlıyodu
 $ hatice_defteri_okudu = 1
 === fener_son
+bi şey daha. karşı yamaçta, şantiyede bi fener iki kere söndü yandı
+Hatice Nine pencereden gördü onu. perdeyi çekti
 sabah hiçbişey olmamış gibi davranıcam. ne dersin?
 * Davran. Acele etme. -> fener_son_sabir
 * Sabah doğrudan sor. -> fener_son_sor
@@ -354,6 +361,7 @@ dokuzu on geçe yazarım yine
 !durum çevrimiçi
 çan çaldı. dokuz, sonra on
 pencereden baktım. fener meydandan geçide iniyo, sudan geçip karşıya, değirmene gidiyo
+sonra yamaçta, şantiyede başka bi fener iki kere söndü yandı. selam verir gibi
 yani çanı çalan değirmenden gelip değirmene dönüyo
 değirmende Hatice Nine'den başka kimse yok ama
 -> gun3_son

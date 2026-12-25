@@ -1,8 +1,8 @@
 // Motor testleri: node tools/test-engine.mjs
 import assert from 'node:assert/strict';
-import { parse, normalize, validate } from '../www/js/parser.js';
+import { merge, parse, normalize, validate } from '../www/js/parser.js';
 import { pickNotifications } from '../www/js/notify.js';
-import { newState, advance, choose, answer, upcoming, rewind, skipWait, nextClock, typingMs } from '../www/js/engine.js';
+import { newState, advance, choose, answer, upcoming, rewind, skipWait, nextClock, typingMs, replayFromDay, storyTime } from '../www/js/engine.js';
 
 let n = 0;
 const test = (name, fn) => { fn(); n++; console.log('✓', name); };
@@ -134,6 +134,19 @@ test('bildirim: yalnızca sessizlikten sonra gelen ilk mesaj', () => {
     { kind: 'msg', from: 'Nazlı', text: 'd', at: 701_000 },
   ], 0, 'Elif');
   assert.deepEqual(list.map(x => x.body), ['c', '📷 Fotoğraf']);
+});
+
+test('günden yeniden oyna: beklemeler kısalır, hikâye saati doğru ilerler', () => {
+  const S = merge([parse('=== basla\n!gun 1 Bir\n$ a = 1\nselam\n~ @08:40 en az 6sa\n!gun 2 İki\nsabah\n~ @21:10\nakşam\n!son x | X', 't')]);
+  const t0 = new Date(2026, 10, 2, 10, 0).getTime(), st = newState(t0);
+  assert.equal(advance(S, st, t0 + 9e8).kind, 'ended');
+  assert.deepEqual(Object.keys(st.days), ['1', '2']);
+  const t1 = t0 + 9e8, r = replayFromDay(st, 2, t1);
+  assert.equal(r.vars.a, 1); assert.equal(r.log.at(-1).text, 'selam');
+  assert.equal(advance(S, r, t1 + 30_000).kind, 'ended');                 // 12 saatlik bekleme 5 saniyeye indi
+  const ak = r.log.find(e => e.text === 'akşam'), d = new Date(ak.vt);
+  assert.equal(d.getHours(), 21); assert.equal(d.getMinutes(), 10);
+  assert.equal(new Date(storyTime(r, ak.at)).getDate(), 3);
 });
 
 console.log(`\n${n} test geçti`);

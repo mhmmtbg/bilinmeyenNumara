@@ -155,7 +155,7 @@ export function parse(text, file = 'hikaye') {
     }
 
     // Konuşmacılı mesaj: "Nazlı: metin" (yalnızca tanımlı konuşmacılar)
-    const sp = line.match(/^(Nazlı|Rıza|Selim|Bilinmeyen):\s*(.+)$/);
+    const sp = line.match(/^(Nazlı|Rıza|Selim|Bilinmeyen|Kemal Doğan):\s*(.+)$/);
     if (sp) { push(ln, { t: 'msg', from: sp[1], text: sp[2] }); return; }
     push(ln, { t: 'msg', from: 'Elif', text: line });
   });

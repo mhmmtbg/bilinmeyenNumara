@@ -10,7 +10,7 @@
     "test": "node tools/test-engine.mjs && node tools/check-story.mjs",
     "check": "node tools/check-story.mjs",
     "sync": "cap sync android",
-    "assets": "python3 tools/assets/audio.py && python3 tools/assets/photos.py && python3 tools/assets/cinema.py"
+    "assets": "python3 tools/assets/audio.py && python3 tools/assets/score.py && python3 tools/assets/photos.py && python3 tools/assets/tahta.py && node tools/render/render.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.0",

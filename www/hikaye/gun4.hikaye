@@ -189,36 +189,49 @@ mezarlığa gidicem
 === mezar
 mezarlıktayım. mezarların çoğu açılmış, taşlar sökülmüş
 bi tane kalmış
+taşı yerde. yüzüstü yatıyo
+devrilmemiş ama. biri yatırmış. altına düz taşlar dizmiş, kırılmasın diye
+kaldırıcam
+~ 1dk
+$ tas_gordu = 1
 !foto mezar | Orhan Akın'ın mezar taşı
 “Orhan Akın. 1962–1987. Öğretmen”
 altında tarih, 14.06.1987
-14 haziran 1987
+O. A.
+okuldaki tahta. “eylülde görüşürüz” yazan
+oymuş. iki gün sonra ölmüş
+~ 20sn
+bi de 14 haziran 1987
 Nazlı'nın düğününden önceki gece. annem hep o tarihi söylerdi
 aynı gece biri köprüde boğulmuş. ve kimse bize bundan bahsetmedi
 $ orhan_ogrendi = 1
 ~ 30sn
-bi şey daha
-taşın dibinde bi ılgın dalı var. pembe çiçekli. taze
-dedemin evinin penceresindeki dal gibi
-* Hatice bırakmış olmalı. -> mezar_hatice
-* Rıza bırakmış olabilir. -> mezar_riza
-* Ilgın burada her yerde var. -> mezar_tesaduf
+taşın dibinde iki çay bardağı var
+biri boş. biri ağzına kadar dolu, hiç içilmemiş
+biri buraya geliyo, iki çay koyuyo. birini içiyo, birini bırakıyo
+ama adını toprağa çevirmiş. sanki birinden saklıyo
+* Değirmendeki kadından saklıyordur. -> mezar_hatice
+* Rıza yapmıştır. “Ben taşırım” dedi. -> mezar_riza
+* Nakilde devrilmiştir. -> mezar_tesaduf
 
 === mezar_hatice
 $ guven + 1
-bence de
-bu dal o evdeki dalın aynısı. o evi kim ziyaret ediyosa, bu mezarı da o ziyaret ediyo
+neden saklasın ki ondan
+...
+ama doğru. o bu köyde her yere giriyo. evlere, geçide. belki bi tek buraya gelip okumasını istemiyo biri
+taşı geri yatırdım. bi sebebi vardır
 -> aksam_postane_karar
 
 === mezar_riza
-olabilir. “ben taşırım” dedi. tanırdım dedi
-ama Rıza'nın çiçek bıraktığını hayal edemiyorum nedense
+bardaklar konteynerdekilerin aynısı. ince belli, kırmızı çizgili tabak
+“tanırdım” dedi ya. tanımaktan fazlası var bunda
+taşı geri yatırdım. bi sebebi vardır
 -> aksam_postane_karar
 
 === mezar_tesaduf
 $ guven - 1
-olabilir de
-ama ılgın kırda büyür. mezarlıkta yok, baktım. biri koparıp getirmiş
+altına taş dizilmiş ama. kimse devrilen taşın altını düzeltmez
+geri yatırdım. bi sebebi vardır
 === aksam_postane_karar
 ? yakalandi == 1 -> aksam_yakalandi
 bu gece dokuzu on geçe postanede olcam

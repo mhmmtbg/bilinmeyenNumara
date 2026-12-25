@@ -223,8 +223,9 @@ sesli okuyo. Rıza'ya duyurur gibi. ben yazıyorum
 “Nazlı'm,”
 “Bunu okuyorsan ben ölmüşüm ve Elif seni bulmuş. Bulsun istedim.”
 “Kırk yıl sana yalan söyledim.”
-“O gece çanı çaldım. Sözümü tuttum. Sonra babam öğrendi. ‘O öğretmen bu gece köprüden geçerse ikisini de vururum’ dedi.”
-“Orhan'ı geri çevirmek için köprüye koştum. Bir hafta bekle, dedim. Dinlemedi. ‘Bu gece’ dedi.”
+!sinema mektup
+~ 45sn
+“Babam öğrenmişti. Orhan'ı geri çevirmek için köprüye koştum. Bir hafta bekle, dedim. Dinlemedi.”
 “Kolundan tuttum. İttim. Korkuluk kırıldı.”
 ~ 20sn
 “Orhan'ı ben öldürdüm.”
@@ -249,6 +250,18 @@ Rıza konteynerin kapısında duruyo. sırtı bize dönük
 bana iki gün önce “Orhan'ı ben öldürdüm” dedi
 “atlamadım” dedi. “kayalara düştüm” dedi
 ezberlemiş. kırk yıl ezberlemiş
+? tas_gordu == 1 -> mektup_riza_cay
+-> mektup_riza_yalan_devam
+
+=== mektup_riza_cay
+her sabah iki çay. öldürdüğü adama değilmiş. kurtaramadığı adama
+=== mektup_riza_yalan_devam
+? riza_teslim == 1 -> mektup_riza_teslim
+-> mektup_nazli
+
+=== mektup_riza_teslim
+bi de ben ona “jandarmaya söylicem” demiştim. “anlat” demişti
+suçsuz olduğu halde. gelip alsalar gidecekti
 === mektup_nazli
 Nazlı kalktı. battaniye düştü
 Rıza'nın yanına gitti
@@ -257,8 +270,13 @@ Rıza cevap vermedi
 “atladın mı Rıza?”
 ~ 30sn
 “tutmuştum” dedi Rıza. “bileğinden tutmuştum. su çok güçlüydü”
-“kırk yıl kapıma bir kere gelmedin” dedi Nazlı
+“on yıldır karşı yamaçtasın” dedi Nazlı. “kapıma bir kere gelmedin”
 “gelemezdim” dedi Rıza. “gelsem söylerdim. Kemal'e söz vermiştim”
+“odunu sen bırakıyordun”
+Rıza başını eğdi
+“adamlar gelecek olunca feneri de sen söndürüyordun. iki kere”
+“anlarsın diye” dedi Rıza
+“anladım” dedi Nazlı. “hep anladım”
 ~ 1dk
 Nazlı elini Rıza'nın yüzüne koydu. ağlıyolar. ikisi de
 -> mektup_elif
@@ -279,18 +297,42 @@ $ guven + 1
 biliyorum
 Nazlı da aynısını söyledi az önce. yanıma geldi, “sen Kemal değilsin” dedi
 “ama onun torunusun. ve gelip söyledin. o söyleyemedi”
--> zarf_sonra
+-> kayit_ne_olacak
 
 === elif_ceza
 çekti. kırk yıl o numarayı aramadan, köprüye bakmadan yaşadı
 ama Rıza da çekti. hem de kendi suçu olmayan bişeyin cezasını
--> zarf_sonra
+-> kayit_ne_olacak
 
 === elif_sessiz
 $ guven + 1
 ~ 2dk
 sağol. yazmadığın için
 bazen yazmamak da cevap
+=== kayit_ne_olacak
+? itiraf_kayit >= 1 -> kayit_sor
+-> zarf_sonra
+
+=== kayit_sor
+~ 1dk
+bi şey daha var
+Rıza'nın itirafı kaydedicide duruyo. kendi sesiyle “Orhan'ı ben öldürdüm” diyo
+yalan yani. ama kayıt bilmez ki yalanı
+ne yapayım onu?
+* Sil. Kimse yanlış adamı suçlamasın. -> kayit_silindi
+* Sakla. Mektupla birlikte dursun. -> kayit_saklandi
+
+=== kayit_silindi
+$ kayit_son = 1
+$ guven + 1
+sildim
+kırk yıllık yalan, bi tuşla. hiç ses çıkarmadı giderken
+-> zarf_sonra
+
+=== kayit_saklandi
+$ kayit_son = 2
+haklısın. biri olmadan öbürü yarım
+dosyanın adını değiştirdim. “Rıza, Kemal için” yazdım
 === zarf_sonra
 !pil 7
 !durum çevrimdışı
@@ -397,7 +439,7 @@ Rıza başını eğdi. küreklere asıldı
 !durum çevrimdışı
 >> Elif çevrimdışı
 ~ 8sn
-!sinema son_kuru
+!sinema son_eksik
 !ad Bilinmeyen Numara
 !pil 100
 ~ @12:00 en az 12sa
@@ -452,7 +494,7 @@ bi an bakakaldı. sonra iki eliyle tuttu. kırk yıl önce bu ipi duyup koşmuş
 
 === ip_nazli
 $ ip = 3
-ipi Nazlı'ya geri verdim. kırk yıldır her akşam o çaldı. sonuncusu da onun
+ipi Nazlı'ya geri verdim. on yıldır her akşam o çaldı. sonuncusu da onun
 ~ @21:10 en az 20sn
 çekiyo
 === son_can_ses
@@ -481,7 +523,7 @@ iyi geceler bilinmeyen numara
 Bilinmeyen: Merhaba evladım.
 Bilinmeyen: Ben Nazlı.
 Bilinmeyen: Elif yeni telefon aldı. Bana da bir tane aldı. İlk numara olarak seninkini yazdı.
-Bilinmeyen: Kemal'in numarası artık sende kalsın.
+Bilinmeyen: O eski numara artık sende kalsın.
 Bilinmeyen: Orhan'ı Ankara'ya getirdik. Kimsesizler mezarlığına değil. Benim yanıma.
 -> epilog_riza
 
@@ -492,4 +534,63 @@ Bilinmeyen: Kemal'in mezarına da gittim. Mektubunu orada ona okudum.
 Bilinmeyen: Ne dediğimi sorma evladım. Ama bu sefer söyleyen ben oldum.
 Bilinmeyen: Kırk yıl bir cevap bekledim.
 Bilinmeyen: Cevap verdiğin için teşekkür ederim.
+!durum çevrimdışı
+~ @21:10 en az 2sa
+!ad Kemal Doğan
+!durum çevrimiçi
+Kemal Doğan: korkma. ben Elif
+Kemal Doğan: dedemin eski telefonundan yazıyorum. annem çekmecede bulmuş, şarj ettim
+Kemal Doğan: senin numaran kayıtlı burda. “Nazlı” diye
+Kemal Doğan: mesajlara baktım. gönderilmiş hiçbişey yok
+Kemal Doğan: ama taslaklar var. yüz kırk üç tane
+~ 10sn
+Kemal Doğan: hepsi aynı cümle
+Kemal Doğan: “Nazlı, sana bir şey söylemem lazım.”
+~ 15sn
+Kemal Doğan: ilkini on yıl önce yazmış, Nazlı hattı kapattıktan sonra. sonuncusunu hastanede
+? sessiz_arama == 1 -> taslak_arama
+-> taslak_karar
+
+=== taslak_arama
+Kemal Doğan: bi de arama var. dört ay önce, senin numaran. on iki saniye
+Kemal Doğan: o susan adam dedemmiş
+=== taslak_karar
+~ 10sn
+Kemal Doğan: bi tanesini göndermek istiyorum. bi yere ulaşsın artık
+Kemal Doğan: sana mı göndereyim?
+* Bana değil. Nazlı'nın yeni numarasına. -> taslak_nazli
+* Bana gönder. Numara benim artık. -> taslak_bana
+
+=== taslak_nazli
+Kemal Doğan: gönderdim
+~ 12sn
+Kemal Doğan: yan odadan telefonunun sesi geldi
+~ 40sn
+Kemal Doğan: cevap yazdı
+Kemal Doğan: “Biliyorum ağabey.”
+-> taslak_son
+
+=== taslak_bana
+~ 12sn
+Kemal Doğan: Nazlı, sana bir şey söylemem lazım.
+* Söyledin. Duydu. -> taslak_bana_cevap
+* (Hiçbir şey yazma) -> taslak_bana_sus
+
+=== taslak_bana_cevap
+~ 15sn
+Kemal Doğan: bunu Nazlı'ya gösterdim
+Kemal Doğan: güldü. sonra pencereye gitti, uzun uzun durdu
+-> taslak_son
+
+=== taslak_bana_sus
+~ 25sn
+Kemal Doğan: sustun
+Kemal Doğan: dedem de olsa öyle yapardı :)
+=== taslak_son
+~ 10sn
+Kemal Doğan: saat dokuzu on geçiyo bu arada. fark ettin mi
+Kemal Doğan: iyi geceler bilinmeyen numara
+!durum çevrimdışı
+>> Kemal Doğan çevrimdışı
+~ 4sn
 !son son_can | Son Çan

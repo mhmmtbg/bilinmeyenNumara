@@ -8,7 +8,7 @@
 === basla
 !gun 1 Bilinmeyen Numara
 !sinema prolog
-~ 37sn
+~ 48sn
 !durum çevrimiçi
 ~ 2sn
 merhaba?
@@ -188,17 +188,37 @@ ben bunları annemden duydum
 === mantik
 biliyorum
 biri çaldı. ama kim, neden?
--> ev_ara
+-> arama_sor
 
 === dedeye_ne
 $ guven + 1
 bilmiyorum. bütün hayatı boyunca bişeyden kaçar gibi yaşadı
 son aylarında deftere bişeyler yazıp durdu. kimseye göstermedi, sonra bana bıraktı
--> ev_ara
+-> arama_sor
 
 === urperdim
 ben de. hem de onun köyünün tam ortasında, tek başıma
 iyi ki yazıyosun
+=== arama_sor
+bişey sorcam sana
+dedem son zamanlarında telefonunu elinden bırakmazdı. sürekli bi numaraya bakardı ama aramazdı
+belki de seninkiydi o
+üç dört ay önce yaşlı bi adam aradı mı hiç seni?
+* Biri aradı, hiç konuşmadı. -> arama_sessiz
+* Hatırlamıyorum. -> arama_yok
+* Hayır, eminim. -> arama_yok
+
+=== arama_sessiz
+$ sessiz_arama = 1
+...
+dedem olabilir
+telefonda konuşamazdı pek. açar, nefes alır, kapatırdı
+keşke bişey deseydi sana
+-> ev_ara
+
+=== arama_yok
+aramıştır belki, sen fark etmemişsindir. arasa da konuşmazdı zaten
+dedem telefonda hep susardı
 === ev_ara
 evi arıycam. annem “kuleye bakan mavi kapılı ev” demişti
 pil için biraz kapatıyorum, bulunca yazarım
@@ -320,8 +340,11 @@ onu da bu akşam öğrenicez
 !durum çevrimiçi
 !pil 22
 saat dokuzu on geçiyo
-okuldayım, bi sınıfın içinde. tahtada hala tebeşir yazısı var, “1987-1988 Ders Yılı.”
-dışarısı simsiyah. ay yok
+okuldayım, bi sınıfın içinde
+tahtada hala tebeşir yazısı var. kırk yıldır kimse silmemiş
+!foto tahta | Sınıfın kara tahtası
+“eylülde görüşürüz” yazmış öğretmen. kim bilir görüştüler mi
+dışarısı simsiyah
 ~ 40sn
 ...
 duyuyo musun

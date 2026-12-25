@@ -193,3 +193,24 @@ Elif bir romancı değil, telefondan yazışan 27 yaşında biri. Mesajları ger
 - Doğaüstü hiçbir zaman kesin doğrulanmaz; her olayın sonunda insanî bir açıklaması vardır.
 - Türkü sözleri yazılmaz; yalnızca "mırıltı" olarak geçer.
 - Şiddet anlatılır ama gösterilmez; Orhan'ın ölümü bir itiraf olarak, ayrıntıya girmeden anlatılır.
+
+## Aralık 2026 revizyonu
+
+**Üç anlatı.** O gece üç kez anlatılır; köprü sahnesi aynı kamera açılarıyla döner, yalnızca eller değişir:
+1. 5. gün, Rıza'nın anlattığı (`itiraf`): iten Rıza, kaçan Rıza. Yalan.
+2. 6. gün, Nazlı'nın anlattığı (`nazli`): değirmen kapısında sabaha kadar bekleyiş. Doğru ama eksik.
+3. 7. gün, Kemal'in yazdığı (`mektup`): iten Kemal, suya atlayan Rıza. Gerçek.
+
+**Mezar.** Orhan'ın taşı yüzüstü yatırılmıştır. Nazlı mezarı bilmez; bu yüzden 6. günde "Orhan beni bıraktı mı?" diye sorabilir. Taşı Rıza çevirmiştir ve on yıldır her sabah oraya iki çay götürür.
+
+**On yıl, kırk yıl.** Nazlı 1987'den 2016'ya kadar Ankara'daydı. Çanı **on yıldır** çalar. Kırk yıl olan bekleyişidir. Köyde onu yalnızca Rıza tanıdı.
+
+**Rıza'nın sessiz yardımı.** Kapıya bırakılan odun (3. gün), iki kez sönen fener (3. gün, "adamlar geliyor" işareti). 7. günde mektuptan sonra açılır.
+
+**Kara tahta.** 1. günde "Eylülde görüşürüz. O. A." (12 Haziran 1987, Cuma). 4. günde mezar taşıyla anlamını bulur.
+
+**Kayıt.** Rıza'nın itirafı kaydedildiyse mektuptan sonra silinir ya da saklanır (`kayit_son`).
+
+**Son mesaj.** Son Çan sonunda 21.10'da Kemal'in eski telefonundan yazılır: gönderilmemiş 143 taslak, hepsi "Nazlı, sana bir şey söylemem lazım." Oyuncu 1. günde "Biri aradı, hiç konuşmadı" dediyse (`sessiz_arama`) o arayan Kemal'dir.
+
+**Bitince.** Oyuncu istediği günden hızlı akışla yeniden başlayabilir; beklemeler 5 saniyeye iner, hikâyenin saati doğru ilerler.

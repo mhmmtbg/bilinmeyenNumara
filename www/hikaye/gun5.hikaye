@@ -86,12 +86,12 @@ sonra fısıltıyı. “gel artık Orhan”
 $ itiraf = 1
 ~ 1dk
 uzun süre konuşmadı
-sonra anlattı. aynen yazıyorum, hiç bozmadan
-“O gece çanı duydum. Rüzgâr değildi. Kemal'in çaldığını sonradan anladım.”
+sonra anlattı. hiç durmadan, dereye bakarak
+!sinema itiraf
+~ 36sn
+aynen yazıyorum, hiç bozmadan
 “Orhan'ın Nazlı'ya mektup yazdığını bütün köy biliyordu. Bir ben bilmezden geliyordum.”
-“Köprüye koştum. Orhan ortada duruyordu. Elinde bir valiz.”
-“Bağırdım. Gitme dedim. Gidiyorum dedi.”
-“İttim. Bütün gücümle. Korkuluk eskiydi, kırıldı.”
+“Çanı duyunca köprüye koştum. Ortada duruyordu, elinde valiz. İttim. Korkuluk eskiydi, kırıldı.”
 ~ 30sn
 “Orhan'ı ben öldürdüm.”
 ~ 30sn
@@ -117,6 +117,16 @@ sanki ezberlemiş gibi
 === itiraf_kurtardi
 ve iki gün önce o köprüden beni çekip çıkardı
 === itiraf_nazli
+? tas_gordu == 1 -> itiraf_tas
+-> itiraf_nazli_sor
+
+=== itiraf_tas
+mezar taşını sordum. neden yüzüstü diye
+“Ben yatırdım” dedi. “Geçerken okumasın diye.”
+kim okumasın dedim. cevap vermedi
+“On yıldır her sabah önce oraya giderim” dedi. “Bir çay ona, bir çay bana.”
+öldürdüğü adama her sabah çay götürüyo. on yıldır
+=== itiraf_nazli_sor
 Nazlı'yı sordum. o gece Nazlı'ya ne oldu diye
 “Bilmiyorum” dedi. sonra durdu
 “Değirmendekine söyleme” dedi. “O bilmesin. Kırk yıldır bilmeden yaşadı.”
@@ -137,7 +147,7 @@ kafasını salladı. hayır mı evet mi anlamadım
 $ riza_soz = 1
 söyledim. “bunu ona sen anlatmalısın” dedim
 çok uzun sustu
-“Yarın” dedi. “Son gün. Söz.”
+“Öbür gün” dedi. “Son gün. Söz.”
 -> itiraf_bitis
 
 === karar_jandarma

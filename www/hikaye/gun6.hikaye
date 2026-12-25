@@ -76,15 +76,16 @@ dedemin kız kardeşi
 annemin hep fısıltıyla anlattığı kadın
 dere almamış. kaçmış
 ~ 30sn
-anlatıyo. yazıyorum
+anlatıyo
+!sinema nazli
+~ 36sn
 “Babam beni Rıza'ya verecekti. Ben Orhan'ı seviyordum. Okulun öğretmeni.”
 “Kemal yardım etti. Dokuzu on geçe çanı çalacaktı. Orhan köprüden geçip değirmene gelecek, beni alacaktı.”
 “Yolun başında bir araba bekliyordu. Şehre gidecektik.”
-“Çan çaldı. Bekledim. Sabaha kadar bekledim. Gelmedi.”
-“Sabah Kemal traktörle geldi. Üstü başı ıslaktı, gömleği yırtık. ‘Köprüde düştüm’ dedi.”
-“‘Gelmedi Nazlı, gidelim’ dedi. Bıraktı sandım.”
+“Sabah Kemal traktörle geldi. Üstü başı ıslaktı, gömleği yırtık. ‘Köprüde düştüm’ dedi. Ben de inandım.”
 “Otuz yıl Ankara'da yaşadım. Hatice adıyla. Kemal yılda iki kere gelirdi. Bir de telefon vardı.”
-“Baraj haberini duyunca döndüm. Burada telefon çekmez. Hattı kapattım.”
+“On yıl önce döndüm. Barajı ilk o zaman konuşmaya başlamışlardı. Burada telefon çekmez. Hattı kapattım.”
+“Kimse tanımadı. Otuz yılda insan değişiyor. ‘Deli Hatice’ dediler. Bir Rıza bildi. O da hiç gelmedi yanıma.”
 “Her akşam çanı çalıyorum. Gelmeyeceğini biliyorum. Ama çan çalınca sanki yoldadır.”
 ~ 1dk
 sonra defteri istedi
@@ -153,7 +154,7 @@ $ nazli_riza_bildi = 1
 ~ 2dk
 Nazlı: Rıza.
 ? riza_gitti == 1 -> nazli_riza_geldi
-Nazlı: Kırk yıl. Her gece çanı duydu. Bir kere bile gelmedi kapıma.
+Nazlı: On yıldır her gece çanı duyuyor. Bir kere bile gelmedi kapıma.
 Nazlı: Bir kere gelseydi.
 -> nazli_telefon_geri
 
@@ -200,8 +201,7 @@ $ nazli_bildi = 0
 -> ogleden_sonra6
 
 === elif_anlatti
-anlattım. mezarı. taşı. 14 haziran 1987
-ılgın dalını. onun bıraktığı dalı
+anlattım. bildiğim her şeyi. Orhan Akın, köprü, 14 haziran 1987
 ...
 “Biliyordum” dedi. “Bir yerde biliyordum. Ama inanmak istemedim. Bıraktı demek daha kolaydı.”
 sonra ağladı. çok uzun ağladı
@@ -250,7 +250,7 @@ gülümsedi. “Kemal'in torunu” dedi
 
 === nazli_ikna
 denedim. “su yarın akşam değirmeni basar” dedim
-“bassın” dedi. “ama çanı çaldıktan sonra. kırk yıldır her akşam çaldım, sonuncusunu yarım bırakmam”
+“bassın” dedi. “ama çanı çaldıktan sonra. on yıldır her akşam çaldım, sonuncusunu yarım bırakmam”
 söz verdirdi bana. son çandan sonra gidecekmiş, kayıkla, Rıza'yla, kiminle olursa
 $ son_can_soz = 1
 === aksam6
@@ -289,7 +289,7 @@ $ riza_cald = 1
 dokuz. sonra on
 Nazlı yataktan doğruldu. “kim çalıyo?” dedi
 Rıza. Rıza çalıyo
-kırk yıl sonra ilk defa
+on yıldır her gece dinlediği çanı ilk defa kendi çalıyo
 ? nazli_bildi == 1 -> riza_caldi_bildi
 Nazlı anlamadı. ama sustu. sonuna kadar dinledi
 -> riza_caldi_turku

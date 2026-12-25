@@ -39,7 +39,7 @@ export function createLogView(onPhoto, onCinema) {
   let typingEl = null;
 
   function entryEl(e) {
-    const time = `<span class="t">${hhmm(e.at)}</span>`;
+    const time = `<span class="t">${hhmm(e.vt ?? e.at)}</span>`;
     switch (e.kind) {
       case 'msg': {
         const speaker = !['Elif', 'Ece'].includes(e.from) ? `<span class="speaker">${esc(e.from)}</span>` : '';
@@ -91,13 +91,13 @@ export function createLogView(onPhoto, onCinema) {
       if (st.log.length && st.log[st.log.length - 1].id < lastSeq) this.reset();
       if (!st.log.length && lastSeq) this.reset();
       const stick = nearBottom() || lastSeq === 0;
-      const fresh = st.log.filter(e => e.id > lastSeq);
+      const fresh = st.log.filter(e => e.id > lastSeq); this.fresh = lastSeq ? fresh : [];
       if (typingEl) { typingEl.remove(); typingEl = null; }
       const firstPaint = lastSeq === 0;
       for (const e of fresh) {
-        const k = dateKey(e.at);
+        const k = dateKey(e.vt ?? e.at);
         if (k !== lastDate && e.kind !== 'day') {
-          log.append(el('div', 'date-sep', dateLabel(e.at)));
+          log.append(el('div', 'date-sep', dateLabel(e.vt ?? e.at)));
           lastDate = k;
         }
         const node = entryEl(e);
@@ -142,7 +142,9 @@ export function renderDock(st, status, h) {
     return;
   }
   if (status.kind === 'ended') {
-    dock.append(el('div', 'ending', `<b>${esc(st.ended.title)}</b><span class="muted small">Hikâye bitti. Ayarlardan baştan başlayabilirsin.</span>`));
+    dock.append(el('div', 'ending', `<b>${esc(st.ended.title)}</b><span class="muted small">Hikâye bitti. Başka bir seçim başka bir sona götürür.</span>`));
+    const r = el('div', 'ending-btns'); const d = el('button', 'btn primary', 'Bir günden yeniden oyna'), f = el('button', 'btn ghost', 'Dosyayı aç');
+    d.addEventListener('click', h.replay); f.addEventListener('click', h.file); r.append(d, f); dock.append(r);
     return;
   }
   if (status.kind === 'paused') {
@@ -177,7 +179,7 @@ export function renderHeader(st, status, now) {
   else if (status.kind === 'away' && status.wakeAt - now < 90_000 && st.meta.durum !== 'çevrimdışı') { text = 'çevrimiçi'; live = true; }
   else {
     const last = [...st.log].reverse().find(e => e.kind !== 'me' && e.kind !== 'day' && e.kind !== 'sys');
-    text = last ? `son görülme ${hhmm(last.at)}` : '';
+    text = last ? `son görülme ${hhmm(last.vt ?? last.at)}` : '';
   }
   s.textContent = text;
   s.classList.toggle('live', live);

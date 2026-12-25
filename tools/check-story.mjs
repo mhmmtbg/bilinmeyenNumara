@@ -6,6 +6,7 @@ import { parse, merge, validate } from '../www/js/parser.js';
 import { newState, advance, choose, answer } from '../www/js/engine.js';
 import { normalize } from '../www/js/parser.js';
 import { STORY_FILES } from '../www/js/story.js';
+import { FILMS } from '../www/js/film/films.js';
 
 const story = merge(STORY_FILES.map(f => parse(readFileSync(new URL(`../www/hikaye/${f}`, import.meta.url), 'utf8'), f)));
 const errors = validate(story);
@@ -25,7 +26,9 @@ for (const id of story.order) for (const op of story.nodes[id]) {
     const sc = sinema[op.key];
     if (!sc) { errors.push(`${where}: sinema.json içinde "${op.key}" yok`); continue; }
     if (!existsSync(www(sc.ses))) errors.push(`${where}: ${sc.ses} yok`);
-    for (const f of sc.kareler) if (f.img && !existsSync(www(f.img))) errors.push(`${where}: ${f.img} yok`);
+    if (!existsSync(www(sc.kapak))) errors.push(`${where}: ${sc.kapak} yok`);
+    if (!FILMS[op.key]) errors.push(`${where}: films.js içinde "${op.key}" yok`);
+    else if (Math.abs(FILMS[op.key].planlar.reduce((a, p) => a + p.d, 0) - sc.sure) > 0.05) errors.push(`${where}: ${op.key} süresi değişmiş, tools/assets/score.py yeniden çalıştırılmalı`);
   }
 }
 

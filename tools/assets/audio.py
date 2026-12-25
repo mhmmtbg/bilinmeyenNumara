@@ -3,7 +3,8 @@
 Çıktı:
   www/ses/<anahtar>.ogg      Elif'in gönderdiği ses kayıtları (mono, Opus)
   www/ses/ses.json           süre ve dalga formu (baloncuk çizimi için)
-  www/sinema/<anahtar>.ogg   sinematik müzik ve ortam sesleri (stereo, Opus)
+
+Sinematiklerin müziği ve ses bandı: score.py (çalgı ve gürültü yapı taşlarını buradan alır).
 
 Kullanım: python3 tools/assets/audio.py
 """
@@ -325,94 +326,6 @@ def pan(x, p):
     return np.stack([x * np.cos(a), x * np.sin(a)], 1)
 
 
-def melody_plucks(seq, start, tempo=0.9, gain=0.5, p=0.0, total=None):
-    """seq: [(nota_adı, vuruş)]"""
-    out = np.zeros((secs(total), 2))
-    t = start
-    for name, beats in seq:
-        if name:
-            pl = pluck(USSAK[name], min(3.5, beats * tempo + 1.6), 0.45, gain)
-            out[secs(t): secs(t) + len(pl)] += pan(pl, p + rng.uniform(-0.15, 0.15))[: len(out) - secs(t)]
-        t += beats * tempo
-    return out
-
-
-def cine_prolog():
-    """Prolog (~38 sn): baraj uğultusu, rüzgâr, dere, bağlama; köprüde düşen telefon ve su altı."""
-    D = 38.0
-    n = secs(D)
-    out = np.zeros((n, 2))
-    # zemin: düşük baraj uğultusu ve drone
-    out += stereo(drone(n, 49, 1.2) * env_adsr(n, 3, 3))
-    out += stereo(wind(n, 0.9), wind(n, 0.9), 0.0) * env_adsr(n, 2, 2)[:, None]
-    # dere: 7. saniyeden itibaren yükselir, telefon düşünce kesilir
-    rv = river(n, 1.0)
-    renv = np.clip((np.arange(n) / SR - 6) / 6, 0, 1)
-    renv[secs(25.0):] *= np.exp(-np.arange(n - secs(25.0)) / SR / 0.15)
-    out += stereo(rv * renv * 1.6, river(n, 1.0) * renv * 1.6)
-    # bağlama ezgisi (özgün)
-    seq = [('la', 2), ('si', 1), ('do', 1), ('re', 2), ('do', 1), ('si', 1), ('la', 3), (None, 1),
-           ('do', 1), ('re', 1), ('mi', 2), ('re', 1), ('do', 1), ('si', 2), ('la', 3)]
-    out += melody_plucks(seq, 2.5, 0.78, 0.55, -0.1, D) * env_adsr(n, 0.1, 14)[:, None]
-    # ayak sesleri köprüde (15-21 sn)
-    steps = footsteps_gravel([15.2 + i * 0.58 for i in range(10)], 0.05)
-    out[secs(0): secs(0) + len(steps)] += pan(steps, 0.2)
-    # ayak kayıyor (ıslak taşta sürtünme), nefes kesilmesi, sonra sıçrama 24.4 sn
-    k = secs(0.45)
-    scrape = bp(white(k), 600, 4000) * np.sin(np.linspace(0, np.pi, k)) ** 0.7 * 0.35
-    out[secs(23.75): secs(23.75) + k] += pan(scrape, 0.1)
-    g = secs(0.35)
-    gasp = bp(white(g), 900, 3500) * np.sin(np.linspace(0, np.pi, g)) ** 2 * 0.18
-    out[secs(23.95): secs(23.95) + g] += stereo(gasp)
-    out[secs(24.4): secs(24.4) + secs(1.6)] += stereo(splash(0.55))
-    # su altı (26-32 sn) — boğuk uğultu
-    uw = underwater(secs(6.0)) * env_adsr(secs(6.0), 0.1, 1.8)
-    out[secs(26.0): secs(26.0) + len(uw)] += stereo(uw * 1.3)
-    # karanlık: tek bir telefon titreşimi (33 sn)
-    out[secs(33.4): secs(33.4) + secs(0.9)] += stereo(phone_buzz(0.18))
-    out = reverb_st(out, 1.6, 0.18)
-    return out * env_adsr(n, 0.5, 0.8)[:, None]
-
-
-def cine_gun1_son():
-    """Gün 1 sonu (~22 sn): gece, cırcır böcekleri, uzak çan yankısı, sabah su."""
-    D = 22.0
-    n = secs(D)
-    out = np.zeros((n, 2))
-    night = np.clip(1 - (np.arange(n) / SR - 9) / 2.5, 0, 1)
-    out += stereo(crickets(n, 1.2) * 1.4 * night, crickets(n, 1.2) * 1.4 * night)
-    out += stereo(drone(n, 55, 1.0) * env_adsr(n, 2, 3))
-    far = np.zeros(n)
-    place(far, reverb(lp(bell_strike(392, 7), 1800), 4.0, 0.7), 1.0, 0.18)
-    out += pan(far, -0.4)
-    # sabah: su sesi, kuş
-    morning = np.clip((np.arange(n) / SR - 9.5) / 2, 0, 1) * env_adsr(n, 0.1, 5)
-    lap = bp(pink(n), 120, 1400) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.35 * np.arange(n) / SR)) * 0.10
-    out += stereo(lap * morning, bp(pink(n), 120, 1400) * morning * 0.08)
-    seq = [('mi', 2), ('re', 1), ('do', 1), ('si', 2), ('la', 4)]
-    out += melody_plucks(seq, 10.5, 0.85, 0.45, 0.1, D)
-    out = reverb_st(out, 1.8, 0.2)
-    return out * env_adsr(n, 0.6, 1.2)[:, None]
-
-
-def cine_gun2_son():
-    """Gün 2 sonu (~20 sn): köprünün üstünden dökülen su, gece, uzak fener, tel."""
-    D = 20.0
-    n = secs(D)
-    out = np.zeros((n, 2))
-    roar = np.clip(1 - (np.arange(n) / SR - 7.5) / 2.0, 0, 1)
-    out += stereo(river(n, 2.2) * roar, river(n, 2.2) * roar)
-    out += stereo(bp(brown(n), 40, 200) * 0.25 * roar)
-    night = np.clip((np.arange(n) / SR - 7.5) / 1.5, 0, 1) * env_adsr(n, 0.1, 4)
-    out += stereo(crickets(n, 1.0) * 1.2 * night, crickets(n, 1.0) * 1.2 * night)
-    out += stereo(river(n, 0.5) * night)
-    out += stereo(drone(n, 52, 1.1) * env_adsr(n, 2, 3))
-    seq = [('la', 2), ('do', 1), ('si', 1), ('la', 2), (None, 1), ('sol_', 1), ('la', 3)]
-    out += melody_plucks(seq, 8.5, 0.85, 0.45, -0.1, D)
-    out = reverb_st(out, 1.8, 0.2)
-    return out * env_adsr(n, 0.6, 1.2)[:, None]
-
-
 def rec_kopru_sesi():
     """0:12 — köprünün üstünden akan suyun gürültüsü, yakın; ortada Elif'in kısık sesi yok, sadece bir öksürük/nefes."""
     D = 12.0
@@ -471,26 +384,6 @@ def rec_hatice():
     return x * env_adsr(n, 0.1, 0.5)
 
 
-def cine_gun3_son():
-    """Gün 3 sonu (~20 sn): değirmen gecesi, soba, uzak çan, gece."""
-    D = 20.0
-    n = secs(D)
-    out = np.zeros((n, 2))
-    out += stereo(crickets(n, 1.0) * 1.2, crickets(n, 1.0) * 1.2)
-    out += stereo(river(n, 0.6) * env_adsr(n, 1, 3))
-    out += stereo(drone(n, 49, 1.0) * env_adsr(n, 2, 3))
-    far = np.zeros(n)
-    t = 9.6
-    for i in range(9):
-        place(far, lp(bell_strike(392, 5.0), 1600), t, 0.12)
-        t += 0.98
-    out += pan(reverb(far, 4.0, 0.7), -0.3)
-    seq = [('la', 2), ('si', 1), ('do', 2), ('si', 1), ('la', 3)]
-    out += melody_plucks(seq, 1.5, 0.9, 0.4, 0.1, D)
-    out = reverb_st(out, 1.8, 0.2)
-    return out * env_adsr(n, 0.6, 1.2)[:, None]
-
-
 def creak(dur=0.5, gain=1.0):
     """Tahta/ip gıcırtısı: hızla titreşen dar bant sürtünme."""
     n = secs(dur)
@@ -532,23 +425,6 @@ def rec_postane():
     return x * env_adsr(n, 0.05, 0.4)
 
 
-def cine_gun4_son():
-    """Gün 4 sonu (~20 sn): rüzgârlı mezarlık, sonra postanede tek çan yankısı."""
-    D = 20.0
-    n = secs(D)
-    out = np.zeros((n, 2))
-    out += stereo(wind(n, 1.4), wind(n, 1.4))
-    out += stereo(drone(n, 46, 1.2) * env_adsr(n, 2, 3))
-    out += stereo(crickets(n, 0.6) * np.clip((np.arange(n) / SR - 9) / 2, 0, 1))
-    far = np.zeros(n)
-    place(far, reverb(lp(bell_strike(392, 7.0), 2200), 3.5, 0.6), 10.2, 0.25)
-    out += pan(far, -0.2)
-    seq = [('mi', 2), ('re', 1), ('do', 1), ('si', 2), ('do', 1), ('si', 1), ('la', 4)]
-    out += melody_plucks(seq, 1.0, 0.95, 0.42, 0.0, D)
-    out = reverb_st(out, 1.8, 0.2)
-    return out * env_adsr(n, 0.6, 1.2)[:, None]
-
-
 def rec_meydan_su():
     """0:15 — meydan: eşiklere vuran sığ su, rüzgârla gıcırdayan kapı, uzakta keçi."""
     D = 15.0
@@ -581,22 +457,6 @@ def rec_itiraf():
     return x * env_adsr(n, 0.2, 0.6)
 
 
-def cine_gun5_son():
-    """Gün 5 sonu (~20 sn): su meydanda, beklenen ama gelmeyen çan, soba."""
-    D = 20.0
-    n = secs(D)
-    out = np.zeros((n, 2))
-    lap = bp(pink(n), 120, 1400) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.35 * np.arange(n) / SR)) * 0.14
-    out += stereo(lap * env_adsr(n, 1, 6), lap * env_adsr(n, 1, 6))
-    out += stereo(crickets(n, 0.8) * 1.1)
-    out += stereo(drone(n, 44, 1.3) * env_adsr(n, 2, 3))
-    out += stereo(crackle(n, 4, 0.6) * np.clip((np.arange(n) / SR - 9.5) / 1.5, 0, 1) * env_adsr(n, 0.1, 4))
-    seq = [('la', 2), (None, 2), ('si', 1), ('la', 3), (None, 1), ('sol_', 1), ('la', 4)]
-    out += melody_plucks(seq, 1.0, 1.0, 0.38, 0.0, D)
-    out = reverb_st(out, 2.0, 0.22)
-    return out * env_adsr(n, 0.6, 1.2)[:, None]
-
-
 def rain_noise(n, strength=1.0):
     x = hp(pink(n), 1500) * 0.10 + bp(white(n), 3000, 9000) * 0.04
     drops = np.zeros(n)
@@ -620,22 +480,6 @@ def rec_nazli_turku():
     return x * env_adsr(n, 0.1, 0.8)
 
 
-def cine_gun6_son():
-    """Gün 6 sonu (~20 sn): fırtına, yağmur, gürleyen dere, uzak gök gürültüsü."""
-    D = 20.0
-    n = secs(D)
-    out = np.zeros((n, 2))
-    out += stereo(rain_noise(n, 1.4), rain_noise(n, 1.4))
-    out += stereo(river(n, 1.8), river(n, 1.8))
-    for t in (3.5, 12.0):
-        k = secs(4.0)
-        th = lp(brown(k), 120) * np.exp(-np.arange(k) / SR / 1.2) * 0.9
-        out[secs(t): secs(t) + k] += stereo(th)
-    out += stereo(drone(n, 41, 1.4) * env_adsr(n, 2, 3))
-    out = reverb_st(out, 2.0, 0.2)
-    return out * env_adsr(n, 0.6, 1.2)[:, None]
-
-
 def rec_son_can():
     """0:24 — kayıktan: suyun üstünde yankılanan son çan, kürek suyu, sonunda fısıltı."""
     D = 24.0
@@ -651,43 +495,6 @@ def rec_son_can():
     x = reverb(x, 3.2, 0.5, 0.05)
     place(x, whisper(1.6, 0.06), 21.4)
     return x * env_adsr(n, 0.05, 0.6)
-
-
-def _ending(D, dark=True, seed_seq=None):
-    n = secs(D)
-    out = np.zeros((n, 2))
-    lap = bp(pink(n), 120, 1400) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.3 * np.arange(n) / SR)) * 0.10
-    out += stereo(lap, bp(pink(n), 120, 1400) * 0.08)
-    out += stereo(drone(n, 55, 1.0) * env_adsr(n, 3, 5))
-    if dark:
-        out += stereo(crickets(n, 0.7) * np.clip(1 - np.arange(n) / SR / 11, 0, 1))
-    seq = seed_seq or [('la', 2), ('si', 1), ('do', 1), ('re', 2), ('do', 1), ('si', 1), ('la', 3), (None, 1),
-                       ('do', 1), ('re', 1), ('mi', 2), ('re', 1), ('do', 1), ('si', 2), ('la', 4)]
-    out += melody_plucks(seq, 1.5, 0.9, 0.5, 0.0, D)
-    out = reverb_st(out, 2.2, 0.24)
-    return out * env_adsr(n, 0.8, 2.5)[:, None]
-
-
-def cine_son_can():
-    out = _ending(27.0)
-    far = np.zeros(len(out))
-    t = 1.2
-    for k in range(9):
-        place(far, lp(bell_strike(392, 6.0), 2400), t, 0.2)
-        t += 1.0
-    out += pan(reverb(far, 4.0, 0.6), 0.0)
-    return out
-
-
-def cine_son_kuru():
-    return _ending(22.0, dark=False, seed_seq=[('mi', 2), ('re', 1), ('do', 1), ('si', 2), ('la', 4), (None, 2), ('sol_', 1), ('la', 4)])
-
-
-def cine_son_sinyal():
-    out = _ending(21.0, dark=False, seed_seq=[('la', 3), (None, 2), ('si', 1), ('la', 4), (None, 2), ('la', 4)])
-    uw = underwater(secs(6.0)) * env_adsr(secs(6.0), 0.1, 2.0)
-    out[: len(uw)] += stereo(uw * 1.2)
-    return out
 
 
 def reverb_st(x, t60, mix):
@@ -719,7 +526,6 @@ def peaks(x, bars=44):
 
 
 RECORDINGS = {'can1': rec_can1, 'mirilti': rec_mirilti, 'kopru_sesi': rec_kopru_sesi, 'kiyi': rec_kiyi, 'hatice': rec_hatice, 'postane': rec_postane, 'meydan_su': rec_meydan_su, 'itiraf': rec_itiraf, 'nazli_turku': rec_nazli_turku, 'son_can': rec_son_can}
-CINEMA = {'prolog': cine_prolog, 'gun1_son': cine_gun1_son, 'gun2_son': cine_gun2_son, 'gun3_son': cine_gun3_son, 'gun4_son': cine_gun4_son, 'gun5_son': cine_gun5_son, 'gun6_son': cine_gun6_son, 'son_can': cine_son_can, 'son_kuru': cine_son_kuru, 'son_sinyal': cine_son_sinyal}
 
 
 def main():
@@ -730,10 +536,6 @@ def main():
         meta[key] = {'sure': round(len(x) / SR, 2), 'dalga': peaks(x)}
         print(f'ses/{key}.ogg  {len(x) / SR:.1f} sn')
     (ROOT / 'www/ses/ses.json').write_text(json.dumps(meta, ensure_ascii=False))
-    for key, fn in CINEMA.items():
-        x = fn()
-        write_ogg(ROOT / 'www/sinema' / f'{key}.ogg', x, mono=False, bitrate='96k')
-        print(f'sinema/{key}.ogg  {len(x) / SR:.1f} sn')
 
 
 if __name__ == '__main__':

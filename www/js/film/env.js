@@ -1,0 +1,28 @@
+// Işık/hava ön ayarları. Renkler doğrusal uzayda (0..n).
+const base = { wind: 1, stars: 0, cloud: .5, disc: 0, trans: .4, rough: 1, flow: 1, tint: [1, 1, 1], lift: [.02, .025, .03], sat: 1, con: 1.06, vig: .4, grain: .035, bloom: .14, mist: .35, rain: 0, motes: 0, smoke: .5, win: 0, water: [.085, .085, .055], fogK: .035, dry: 0 };
+const E = o => ({ ...base, ...o });
+export const ENV = {
+  // Şafak: alçak güneş, vadide sis
+  safak: E({ sun: [.86, .16, -.36], sunC: [1, .56, .30], sunI: 2.0, hemi: [.42, .50, .70], hemiG: [.22, .17, .13], hemiI: .62, top: [.10, .19, .40], hor: [.80, .52, .36], glow: [1.5, .72, .32], cloud: .5, cloudC: [.55, .45, .46], disc: 1, fog: [.36, .35, .42], fogSun: [1.0, .50, .22], fogDen: .0060, mist: .85, mistC: [.78, .60, .50], smokeC: [.55, .48, .46], exp: 1.0, tint: [1.04, .99, .95], sat: 1.08 }),
+  // Açık gün
+  gun: E({ sun: [.45, .62, -.42], sunC: [1, .90, .74], sunI: 2.5, hemi: [.50, .62, .82], hemiG: [.30, .25, .17], hemiI: .62, top: [.13, .30, .62], hor: [.60, .70, .80], glow: [.8, .7, .5], cloud: .48, cloudC: [.95, .95, .97], fog: [.50, .58, .68], fogSun: [.35, .28, .16], fogDen: .0024, mist: .18, mistC: [.8, .82, .85], smokeC: [.7, .7, .72], exp: .80 }),
+  // Kapalı, soğuk gün
+  bulut: E({ sun: [.35, .75, -.3], sunC: [.86, .92, 1], sunI: .75, hemi: [.62, .70, .80], hemiG: [.26, .25, .22], hemiI: .85, top: [.30, .36, .43], hor: [.60, .64, .67], glow: [.2, .2, .2], cloud: .95, cloudC: [.50, .54, .58], fog: [.50, .55, .59], fogSun: [.05, .05, .05], fogDen: .0058, mist: .6, mistC: [.62, .66, .69], smokeC: [.58, .6, .62], exp: .82, tint: [.96, 1, 1.03], sat: .80, wind: 1.6 }),
+  // Gün batımı
+  aksam: E({ sun: [-.80, .15, -.42], sunC: [1, .46, .18], sunI: 2.3, hemi: [.40, .40, .62], hemiG: [.24, .15, .12], hemiI: .50, top: [.10, .14, .34], hor: [.92, .44, .20], glow: [1.6, .60, .20], cloud: .58, cloudC: [.55, .34, .32], disc: 1, fog: [.36, .25, .27], fogSun: [1.1, .42, .12], fogDen: .0050, mist: .45, mistC: [.75, .45, .33], smokeC: [.45, .33, .32], exp: 1.0, tint: [1.05, .98, .92], sat: 1.1 }),
+  // Alacakaranlık (mavi saat)
+  alaca: E({ sun: [-.75, .10, -.60], sunC: [.75, .48, .50], sunI: .35, hemi: [.24, .34, .62], hemiG: [.09, .09, .13], hemiI: .52, top: [.03, .07, .20], hor: [.36, .30, .40], glow: [.55, .25, .16], cloud: .5, cloudC: [.17, .17, .26], stars: .35, fog: [.13, .16, .27], fogSun: [.22, .10, .06], fogDen: .0058, mist: .6, mistC: [.24, .27, .40], smokeC: [.2, .22, .3], exp: 1.55, tint: [.97, 1, 1.06], win: 0, sat: .95 }),
+  // Gece: ay ışığı
+  gece: E({ sun: [-.38, .52, .42], sunC: [.48, .62, 1], sunI: .30, hemi: [.10, .16, .32], hemiG: [.03, .035, .05], hemiI: .42, top: [.006, .013, .042], hor: [.035, .055, .115], glow: [.10, .13, .2], cloud: .42, cloudC: [.035, .045, .085], stars: 1, disc: .35, fog: [.028, .042, .085], fogSun: [.02, .03, .05], fogDen: .0060, mist: .7, mistC: [.08, .11, .19], smokeC: [.08, .1, .16], exp: 2.75, tint: [.94, 1, 1.10], sat: .86, bloom: .18, vig: .5, grain: .05, rough: .7 }),
+  // Fırtına gecesi
+  firtina: E({ sun: [-.3, .6, .3], sunC: [.5, .6, .85], sunI: .16, hemi: [.14, .18, .28], hemiG: [.04, .045, .055], hemiI: .50, top: [.012, .016, .028], hor: [.05, .06, .085], glow: [0, 0, 0], cloud: 1.0, cloudC: [.032, .038, .055], fog: [.045, .055, .080], fogSun: [0, 0, 0], fogDen: .0105, mist: .9, mistC: [.09, .105, .14], smokeC: [.09, .1, .13], rain: .55, wind: 4.2, flow: 2.0, rough: 1.7, exp: 2.5, tint: [.95, 1, 1.05], sat: .70, bloom: .2, vig: .52, grain: .055 }),
+  // Yaz 1987: sıcak, tozlu, parlak
+  yaz: E({ sun: [-.62, .36, -.50], sunC: [1, .72, .40], sunI: 2.7, hemi: [.52, .56, .64], hemiG: [.40, .30, .17], hemiI: .58, top: [.22, .38, .58], hor: [.95, .76, .50], glow: [1.5, .95, .45], cloud: .36, cloudC: [1, .88, .72], fog: [.70, .55, .36], fogSun: [1.0, .62, .26], fogDen: .0036, mist: .14, mistC: [.95, .75, .5], motes: .8, motesC: [1, .8, .45], smokeC: [.8, .7, .6], exp: .88, tint: [1.07, 1.0, .88], sat: 1.05, sepia: .20, lift: [.06, .04, .025], grain: .06, bloom: .22, dry: .6, win: 0, water: [.10, .10, .06] }),
+  // 1987 gecesi: dolunay, pencereler yanık
+  gece87: E({ sun: [.42, .46, .40], sunC: [.55, .64, .92], sunI: .46, hemi: [.13, .18, .32], hemiG: [.05, .045, .05], hemiI: .46, top: [.008, .017, .05], hor: [.055, .07, .13], glow: [.16, .18, .24], cloud: .5, cloudC: [.05, .06, .10], stars: .9, disc: .5, fog: [.045, .055, .095], fogSun: [.05, .06, .09], fogDen: .0062, mist: .75, mistC: [.12, .14, .21], smokeC: [.12, .13, .18], exp: 2.7, tint: [1.0, 1, 1.04], sat: .88, sepia: .12, lift: [.035, .028, .03], bloom: .2, vig: .52, grain: .07, win: 1, flow: 1.8, rough: 1.4, dry: .4 }),
+};
+export function mixEnv(a, b, t) { const o = {}; for (const k in a) o[k] = Array.isArray(a[k]) ? a[k].map((v, i) => v + ((b[k] ?? a[k])[i] - v) * t) : (typeof a[k] === 'number' ? a[k] + ((b[k] ?? 0) - a[k]) * t : a[k]); for (const k in b) if (!(k in o)) o[k] = Array.isArray(b[k]) ? b[k] : b[k] * t; return o; }
+// Su altı: yoğun, yeşil-kahve; ışık yukarıdan
+ENV.sualti = E({ sun: [.1, .95, .15], sunC: [.55, .80, .66], sunI: 1.1, hemi: [.20, .36, .32], hemiG: [.03, .05, .045], hemiI: .8, top: [.10, .22, .19], hor: [.045, .10, .088], glow: [.35, .6, .45], cloud: 0, cloudC: [0, 0, 0], fog: [.030, .072, .064], fogSun: [0, .01, .01], fogDen: .11, fogK: 0, mist: 0, mistC: [0, 0, 0], smoke: 0, smokeC: [0, 0, 0], motes: .7, motesC: [.45, .7, .6], exp: 1.7, tint: [.90, 1.02, 1.0], sat: .85, vig: .6, grain: .05, bloom: .30, rough: 1, water: [.03, .06, .05] });
+// Durgun göl sabahı
+ENV.golsabah = { ...ENV.safak, rough: .45, flow: 0, wind: .5, mist: .7, sat: 1.0, exp: 1.05 };

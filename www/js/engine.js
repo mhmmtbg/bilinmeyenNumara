@@ -2,7 +2,8 @@
 // st.cursor = son olayın gerçekleştiği an (ms). Bir mesajın teslim anı = cursor + yazma süresi.
 // Uygulama kapalıyken geçen zaman, advance(now) çağrıldığında olması gereken saatlerle yakalanır.
 
-export const SAVE_VERSION = 2;   // 2: karakter adı Elif, metinler yenilendi
+export const SAVE_VERSION = 3;   // 3: hikâye revizyonu (mezar, itiraf sahneleri, son mesaj), gün kayıtları
+const FAST_WAIT = 5000;           // hızlı tekrarda en uzun bekleme
 const READ_PAUSE = 1400;          // oyuncu cevap verdikten sonra Elif'in okuyup yazmaya başlaması
 const MAX_STEPS = 20000;
 
@@ -26,8 +27,14 @@ export function newState(now, vars = {}) {
     paused: null,
     history: [],
     startedAt: now,
+    off: 0,        // hikâye saati ile gerçek saat arasındaki fark (hızlı tekrarda büyür)
+    fast: false,
+    days: {},      // gün başlarının kaydı: bitince istenen günden yeniden oynanır
   };
 }
+
+// Hikâyenin içindeki saat
+export const storyTime = (st, at) => at + (st.off || 0);
 
 // Bir sonraki "HH:MM" anı (yerel saat), en erken `from` anından sonra
 export function nextClock(from, h, m) {
@@ -38,7 +45,7 @@ export function nextClock(from, h, m) {
 }
 
 function evalCond(st, c) {
-  const d = new Date(st.cursor);
+  const d = new Date(storyTime(st, st.cursor));
   const val = c.v === 'saat' ? d.getHours() : c.v === 'dk' ? d.getHours() * 60 + d.getMinutes() : (st.vars[c.v] ?? 0);
   switch (c.op) {
     case '>=': return val >= c.n;
@@ -57,7 +64,7 @@ function jump(story, st, to) {
 }
 
 function addLog(st, entry) {
-  st.log.push({ id: ++st.seq, ...entry });
+  st.log.push({ id: ++st.seq, ...entry, ...(st.off ? { vt: Math.round(entry.at + st.off) } : {}) });
 }
 
 function currentOp(story, st) {
@@ -71,6 +78,23 @@ function currentOp(story, st) {
     if (!next) return null;
     st.node = next; st.i = 0;
   }
+}
+
+// Hikâyede `ms` geçer. Hızlı tekrarda gerçek bekleme kısalır, hikâye saati yine tam ilerler.
+function pass(st, ms, scale) {
+  const real = st.fast ? Math.min(ms, FAST_WAIT) : ms;
+  if (st.fast) st.off += ms - real;
+  st.cursor += real / scale;
+}
+
+/** Biten hikâyeyi seçilen günün sabahından, hızlı akışla yeniden başlatır. */
+export function replayFromDay(st, n, now) {
+  const d = st.days?.[n];
+  if (!d) return null;
+  const c = newState(now);
+  Object.assign(c, { node: d.node, i: d.i, vars: { ...d.vars }, meta: { ...d.meta }, log: st.log.slice(0, d.logLen), seq: d.seq, off: d.vt - now, fast: true });
+  for (const k in st.days) if (+k < +n) c.days[k] = st.days[k];
+  return c;
 }
 
 function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
@@ -115,6 +139,7 @@ export function advance(story, st, now, opt = {}) {
         addLog(st, { kind: 'sys', text: op.text, at: st.cursor }); st.i++; break;
       case 'day':
         if (st.cursor > now) return { kind: 'away', wakeAt: st.cursor };
+        (st.days ||= {})[op.n] = { node: st.node, i: st.i, vars: { ...st.vars }, meta: { ...st.meta }, vt: Math.round(storyTime(st, st.cursor)), logLen: st.log.length, seq: st.seq, ad: op.title };
         st.meta.gun = op.n; st.meta.gunAdi = op.title;
         addLog(st, { kind: 'day', n: op.n, text: op.title, at: st.cursor }); st.i++; break;
       case 'meta':
@@ -128,10 +153,10 @@ export function advance(story, st, now, opt = {}) {
         st.i++; break;
       }
       case 'wait':
-        st.cursor += op.ms / scale; st.i++; break;
+        pass(st, op.ms, scale); st.i++; break;
       case 'until': {
-        const target = nextClock(st.cursor + op.min, op.h, op.m);
-        st.cursor += (target - st.cursor) / scale; st.i++; break;
+        const v = storyTime(st, st.cursor);
+        pass(st, nextClock(v + op.min, op.h, op.m) - v, scale); st.i++; break;
       }
       case 'goto': jump(story, st, op.to); break;
       case 'if':

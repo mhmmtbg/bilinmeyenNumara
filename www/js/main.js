@@ -1,10 +1,13 @@
 // Başlatma ve oyun döngüsü.
 import { loadStory } from './story.js';
 import { normalize } from './parser.js';
-import { newState, advance, choose, answer, upcoming, skipWait, rewind } from './engine.js';
-import { loadGame, saveGame, clearGame, loadPrefs, savePrefs } from './save.js';
+import { newState, advance, choose, answer, upcoming, skipWait, rewind, replayFromDay } from './engine.js';
+import { loadGame, saveGame, clearGame, loadPrefs, savePrefs, addEnding } from './save.js';
+import { openValley, closeValley, valleyOpen, introBackdrop } from './valley.js';
+import { openFile } from './dosya.js';
+import { blip } from './blip.js';
 import { createLogView, renderDock, renderHeader, ASSETS, photoSrc } from './ui.js';
-import { setCinemaData, playCinema, cinemaPlaying } from './cinema.js';
+import { setCinemaData, playCinema, stopCinema, cinemaPlaying } from './cinema.js';
 import { stopVoice } from './player.js';
 import { requestPermission, permissionState, pickNotifications, schedule, cancelAll, clearDelivered, onReceived, ensureChannel, testNotification } from './notify.js';
 import { FEATURES } from './features.js';
@@ -25,7 +28,7 @@ const now = () => Date.now();
 function applyPrefs() {
   document.documentElement.dataset.theme = prefs.theme;
   document.documentElement.style.setProperty('--scale', prefs.size);
-  for (const [id, key] of [['themeSeg', 'theme'], ['sizeSeg', 'size'], ['speedSeg', 'speed']]) {
+  for (const [id, key] of [['themeSeg', 'theme'], ['sizeSeg', 'size'], ['speedSeg', 'speed'], ['sesSeg', 'ses']]) {
     for (const b of $(id).querySelectorAll('button')) b.classList.toggle('on', String(prefs[key]) === b.dataset.v);
   }
   window.Capacitor?.Plugins?.StatusBar?.setStyle?.({ style: prefs.theme === 'dark' ? 'DARK' : 'LIGHT' }).catch?.(() => {});
@@ -65,7 +68,7 @@ function openCinema(key, autoplay) {
   });
 }
 function checkCinema() {
-  if (!st || cinemaPlaying() || $('chat').hidden) return;
+  if (!st || cinemaPlaying() || valleyOpen() || $('chat').hidden) return;
   const seen = seenCinema();
   const fresh = st.log.filter(e => e.kind === 'cinema' && !seen.has(`${st.startedAt}:${e.id}`));
   if (!fresh.length) return;
@@ -89,11 +92,13 @@ function tick() {
   lastStatus = status;
   saveGame(st);
   view.sync(st, status.kind === 'typing');
+  if (prefs.ses === 'acik' && !document.hidden && !cinemaPlaying() && view.fresh.some(e => ['msg', 'photo', 'voice'].includes(e.kind))) blip();
+  if (status.kind === 'ended') addEnding(st.ended.key);
   renderHeader(st, status, t);
   renderDock(st, status, {
     choose: i => { choose(story, st, i, now(), opt()); tick(); },
     answer: v => { answer(story, st, v, now(), normalize, opt()); tick(); },
-    now, dev, realWake: x => x,
+    now, dev, realWake: x => x, replay: openDays, file: () => openFile(st, fileActions),
   });
 
   checkCinema();
@@ -129,7 +134,11 @@ const App = window.Capacitor?.Plugins?.App;
 App?.addListener?.('pause', onHide);
 App?.addListener?.('resume', onShow);
 App?.addListener?.('backButton', () => {
-  if (!$('viewer').hidden) $('viewer').hidden = true;
+  if (cinemaPlaying()) stopCinema(true);
+  else if (!$('viewer').hidden) $('viewer').hidden = true;
+  else if (valleyOpen()) { closeValley(); tick(); }
+  else if (!$('days').hidden) $('days').hidden = true;
+  else if (!$('file').hidden) $('file').hidden = true;
   else if (!$('settings').hidden) $('settings').hidden = true;
   else App.minimizeApp?.();
 });
@@ -182,15 +191,41 @@ $('varsBtn').addEventListener('click', () => {
 bindSeg('themeSeg', 'theme');
 bindSeg('sizeSeg', 'size', Number);
 bindSeg('speedSeg', 'speed', Number);
+bindSeg('sesSeg', 'ses');
 $('devBox').hidden = !dev;
 $('versionText').textContent = `Bilinmeyen Numara ${VERSION} (${BUILD})`;
 
+// ---------- Vadi, dosya, günden yeniden oyna ----------
+const fileActions = { photo: showPhoto, cinema: key => openCinema(key, true) };
+$('valleyBtn').addEventListener('click', () => { stopVoice(); openValley(() => st); });
+$('valley').querySelector('[data-close]').addEventListener('click', () => { closeValley(); tick(); });
+$('fileBtn').addEventListener('click', () => openFile(st, fileActions));
+$('file').querySelector('[data-close]').addEventListener('click', () => { $('file').hidden = true; });
+function openDays() {
+  const list = $('daysList'); list.innerHTML = '';
+  for (const n of Object.keys(st.days || {}).sort((a, b) => a - b)) {
+    const b = document.createElement('button'); b.innerHTML = '<span></span><b></b>'; b.children[0].textContent = `${n}. gün`; b.children[1].textContent = st.days[n].ad;
+    b.addEventListener('click', () => {
+      const t = replayFromDay(st, n, now()); if (!t) return;
+      const s = seenCinema(); for (const e of t.log) if (e.kind === 'cinema') s.add(`${t.startedAt}:${e.id}`);
+      try { localStorage.setItem(SEEN_KEY, JSON.stringify([...s])); } catch {}
+      st = t; saveGame(st); view.reset(); $('days').hidden = true; gestureUntil = now() + 1500; tick();
+    });
+    list.append(b);
+  }
+  $('days').hidden = false;
+}
+$('days').addEventListener('click', e => { if (e.target === $('days') || e.target.closest('[data-close]')) $('days').hidden = true; });
+
 // ---------- Ekranlar ----------
+let stopIntro = null;
 function showIntro() {
+  stopIntro ||= introBackdrop($('introBg'));
   $('chat').hidden = true;
   $('intro').hidden = false;
 }
 function showChat() {
+  stopIntro?.(); stopIntro = null;
   $('intro').hidden = true;
   $('chat').hidden = false;
   tick();

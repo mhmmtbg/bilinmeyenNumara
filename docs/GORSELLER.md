@@ -1,30 +1,49 @@
 # Görseller, sesler ve sinematikler
 
-Oyundaki bütün fotoğraflar, sinematik kareler ve sesler **kodla üretilir**; dışarıdan alınmış görüntü ya da kayıt yoktur. Üreten betikler `tools/assets/` altındadır:
+Oyundaki bütün görüntüler ve sesler **kodla üretilir**; dışarıdan alınmış görüntü ya da kayıt yoktur (tek dış kütüphane three.js, MIT, `www/lib/`).
+
+## Sinematikler telefonda canlı çizilir
+
+Video dosyası yoktur. Ilgındere vadisi üç boyutlu bir dünyadır; filmler o dünyada saniyede 60 kareye kadar canlı oynar.
+
+| Dosya (`www/js/film/`) | İçeriği |
+| --- | --- |
+| `core.js` | Ortak malzeme yamaları (sis, ıslaklık, rüzgâr), kodla üretilen dokular |
+| `world.js` | Arazi, dere ve göl, köprü, köy, kule, değirmen, baraj, bitkiler, gökyüzü, yağmur, son işleme |
+| `env.js` | Işık ve hava ön ayarları: şafak, gün, bulut, akşam, alaca, gece, fırtına, 1987, su altı |
+| `people.js` | Karakterler (kıyafet, yüz, saç, yürüyüş ve pozlar) ve eşyalar |
+| `films.js` | **Film planları**: süre, ışık, su seviyesi, kamera yolu, oyunculuk, altyazı |
+| `theater.js` | Dünyayı kurar ve boşaltır, telefona göre kalite seçer, kare hızı düşerse çözünürlüğü azaltır |
+
+`www/js/cinema.js` oynatıcıdır. WebGL2 olmayan telefonda film kapak görseli, altyazı ve sesle oynar.
+`www/js/valley.js` aynı dünyayı "Ilgındere şu an" ekranında ve girişte kullanır.
+
+Bir planı değiştirmek için `films.js` yeter. **Süre ya da altyazı değişirse** `python3 tools/assets/score.py <film>` çalıştırılmalı; ses bandı ve `sinema.json` planlardan yeniden üretilir. `npm test` uyuşmazlığı yakalar.
+
+### Su seviyeleri (metre, dünyanın sıfırına göre)
+
+| An | Kot | Not |
+| --- | --- | --- |
+| 1. gün | -0,6 | Dere yatağında |
+| 2. gün akşam | 2,9 | Köprü tabliyesi 3,45; uçları suda |
+| 4. gün | 3,9 | |
+| 5. gün öğleden sonra | 4,75 | Meydan 4,2 |
+| 6. gün gece | 5,6 | |
+| 7. gün akşam | 7,9 | Postanenin üst kat penceresi |
+| Sonrası | 20,7 | Kulenin yalnızca çatısı |
+
+## Üreten betikler
 
 | Betik | Ürettiği |
 | --- | --- |
-| `audio.py` | `www/ses/*.ogg` (Elif'in ses kayıtları), `www/sinema/*.ogg` (sinematik ses bantları), `www/ses/ses.json` (süre, dalga formu) |
-| `photos.py` | `www/img/foto/*.jpg` (Elif'in gönderdiği fotoğraflar, 1200×900) |
-| `cinema.py` | `www/sinema/c_*.jpg` (panoramik kareler, 1920×1080) ve `www/sinema/sinema.json` (sahne akışı, altyazılar) |
+| `tools/assets/audio.py` | Elif'in ses kayıtları, `www/ses/` |
+| `tools/assets/score.py` | Film müziği ve ses bantları, vadi ortam sesleri, `www/sinema/sinema.json` |
+| `tools/assets/photos.py` | Defter, defter2, duvar, liste, mektup fotoğrafları |
+| `tools/assets/tahta.py` | Kara tahta fotoğrafı |
+| `tools/render/render.mjs` | Aynı 3B dünyadan çekilen fotoğraflar (kule, köprü, geçit, değirmen, mezar, meydan), film kapakları, giriş görseli |
 
-```bash
-npm run assets          # hepsini yeniden üret (photos.py var olan fotoğrafların üzerine yazmaz)
-python3 tools/assets/photos.py kule --zorla   # tek bir fotoğrafı yeniden üret
-```
-
-Gerekenler: Python 3, numpy, scipy, Pillow, ffmpeg (libopus). El yazısı fontları (Caveat, Kalam — SIL OFL) `tools/assets/fonts/` içindedir.
+`npm run assets` hepsini üretir. Gerekenler: Python 3 (numpy, scipy, Pillow, OpenCV), ffmpeg, Node, Chrome ve `playwright-core`.
 
 ## Gerçek fotoğrafla değiştirmek
 
-Bir fotoğrafı gerçeğiyle değiştirmek için aynı adla `www/img/foto/` içine koy (4:3, en az 1200×900, JPEG). Oyun hiçbir değişiklik gerektirmeden onu kullanır.
-
-| Dosya | Çekim |
-| --- | --- |
-| `defter.jpg` | Ahşap masada açık bir defter sayfası, gün ışığı soldan. Tükenmez kalemle el yazısı: "Ilgındere'de başın sıkışırsa / bu numaraya yaz. O bilir." Altında "05" ile başlayıp su lekesiyle dağılmış bir numara, en altta altı çizili "Saat dokuzu geçe." ve "— K." |
-| `kule.jpg`, `kule_gun.jpg`, `kule_gece.jpg` | Aşağıdan çekilmiş taş saat kulesi (alacakaranlık / bulutlu öğle / gece el feneri ışığında). Saat 9:10'da durmuş, kapısı zincirli. Yanlarda kapıları kırmızı çarpılı kerpiç evler, elektrik direği ve telleri. Oyun, Elif'in o anki saatine uyanı gösterir. |
-| `defter2.jpg` | Defterin başka bir sayfası: "Notu oku. Kelime, harf." altında iki satır sayı çifti (1-6 1-7 1-3 8-2 / 1-8 5-3 1-9 5-1), "Unutma." ve üstü çizili ama okunan "Ona söylemeliydim". Sayılar değişirse 2. gün şifresi bozulur. |
-| `kopru_su.jpg` | Akşamüstü, üstünden su dökülen eski taş köprü; korkuluk taşları sudan çıkıyor. |
-| `duvar.jpg` | Flaşla çekilmiş, boyası dökülmüş mavi kapı kasası; kurşun kalemle boy çizgileri ve isimler: Kemal 1971, Nazlı 1973, Kemal 1974, Nazlı 1976, Kemal 1978, Nazlı 1981, Kemal 1983. |
-
-Sinematik kareler için de aynısı geçerli: `www/sinema/c_baraj.jpg` gibi aynı adla 16:9 bir görüntü koyman yeter. Altyazı ve zamanlamalar `tools/assets/cinema.py` içindeki `SCENES` tablosundadır.
+Aynı adla `www/img/foto/` içine 4:3, en az 1200×900 JPEG koymak yeter. `defter.jpg` ve `defter2.jpg` üzerindeki yazı ve sayılar değişirse 2. günün şifresi bozulur; `duvar.jpg` üzerindeki yıllar ve `tahta.jpg` üzerindeki "O. A." de hikâyede geçer.
